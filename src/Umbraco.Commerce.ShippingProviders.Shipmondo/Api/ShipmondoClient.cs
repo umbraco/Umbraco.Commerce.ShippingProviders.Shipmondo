@@ -17,6 +17,10 @@ namespace Umbraco.Commerce.ShippingProviders.Shipmondo.Api
 {
     public class ShipmondoClient
     {
+        // https://shipmondo.dev/docs/sandbox
+        private const string SandboxBaseAddress = "https://sandbox.shipmondo.com/api/public/v3/";
+        private const string LiveBaseAddress = "https://app.shipmondo.com/api/public/v3/";
+
         private readonly HttpClient _httpClient;
         private readonly ShipmondoSettings _settings;
 
@@ -30,7 +34,7 @@ namespace Umbraco.Commerce.ShippingProviders.Shipmondo.Api
             settings.ApiKey.MustNotBeNullOrWhiteSpace(nameof(settings.ApiKey));
 
             _httpClient = httpClient;
-            _httpClient.BaseAddress = new Uri("https://app.shipmondo.com/api/public/v3/");
+            _httpClient.BaseAddress = new Uri(settings.TestMode ? SandboxBaseAddress : LiveBaseAddress);
             _httpClient.DefaultRequestHeaders.Accept.Clear();
             _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
             _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", $"{settings.ApiUser}:{settings.ApiKey}".Base64Encode());
@@ -221,17 +225,21 @@ namespace Umbraco.Commerce.ShippingProviders.Shipmondo.Api
         // dangerous_goods
 
         [JsonPropertyName("declared_value")]
-        public ShimpondoPrice DeclaredValue { get; set; }
+        public ShipmondoPrice DeclaredValue { get; set; }
     }
 
-    public class ShimpondoPrice
+    public class ShipmondoPrice
     {
-
         [JsonPropertyName("amount")]
         public decimal Amount { get; set; }
 
         [JsonPropertyName("currency_code")]
         public string CurrencyCode { get; set; }
+    }
+
+    [Obsolete("Use ShipmondoPrice instead. Will be removed in v21.0.0")]
+    public class ShimpondoPrice : ShipmondoPrice
+    {
     }
 
     internal static class HttpClientExtensions

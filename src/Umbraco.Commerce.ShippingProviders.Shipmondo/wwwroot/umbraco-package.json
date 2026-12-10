@@ -1,7 +1,7 @@
 {
   "id": "Umbraco.Commerce.ShippingProviders.Shipmondo",
   "name": "Shipmondo shipping provider for Umbraco Commerce",
-  "version": "18.0.0",
+  "version": "19.0.0--rc.1.preview.0.g202af35",
   "allowPackageTelemetry": true,
   "extensions": [
     {
